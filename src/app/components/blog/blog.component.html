@@ -1,0 +1,356 @@
+<!--^ Hero Section -->
+<div class="relative py-20 overflow-hidden">
+  <div class="absolute inset-0 bg-[#0a0a0a]"></div>
+  <div
+    class="absolute inset-0 bg-[linear-linear(rgba(38,38,38,0.5)_1px,transparent_1px),linear-linear(90deg,rgba(38,38,38,0.5)_1px,transparent_1px)] bg-size-[60px_60px]"
+  ></div>
+  <div class="absolute inset-0">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span
+      class="relative px-7 py-2 text-sm font-medium text-orange-500 bg-orange-500/10 border border-orange-500/30 rounded-full inline-flex items-center gap-2 mb-6"
+    >
+      <span
+        class="before:content-[''] before:absolute before:top-3.5 before:right-5.5 before:h-1.5 before:w-1.5 before:bg-orange-500 before:rounded-full before:animate-pulse"
+      ></span
+      ><i class="fa-regular fa-newspaper text-sm"></i> مدونتنا</span
+    >
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+      استكشف
+      <span class="bg-linear-to-br from-orange-500 to-amber-400 bg-clip-text text-transparent"
+        >مقالاتنا</span
+      >
+    </h1>
+    <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+      اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+    </p>
+  </div>
+</div>
+
+<!--^ Filter & Search Section -->
+
+<div class="sticky top-20 z-50 bg-[#060606] backdrop-blur-xl border-b border-[#262626]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="relative w-full md:w-80">
+        <input
+          [(ngModel)]="searchValue"
+          placeholder="ابحث في المقالات..."
+          class="bg-[#2a29296f] border border-[#262626] text-white rounded-xl outline-none duration-300 transition-all w-full px-5 py-3 pr-12 placeholder:text-neutral-500"
+          type="text"
+          value=""
+        /><i
+          class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500"
+        ></i>
+        @if (searchValue.length > 0) {
+          <i
+            (click)="clearSearch()"
+            class="text-xl fa-solid fa-xmark hover:text-orange-600 transition-all duration-300 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 cursor-pointer"
+          ></i>
+        }
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button
+          (click)="selectCategory('جميع المقالات')"
+          [class.active-filter]="selectedCategory === 'جميع المقالات'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          جميع المقالات
+        </button>
+
+        <button
+          (click)="selectCategory('إضاءة')"
+          [class.active-filter]="selectedCategory === 'إضاءة'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          إضاءة
+        </button>
+
+        <button
+          (click)="selectCategory('بورتريه')"
+          [class.active-filter]="selectedCategory === 'بورتريه'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          بورتريه
+        </button>
+
+        <button
+          (click)="selectCategory('مناظر طبيعية')"
+          [class.active-filter]="selectedCategory === 'مناظر طبيعية'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          مناظر طبيعية
+        </button>
+
+        <button
+          (click)="selectCategory('تقنيات')"
+          [class.active-filter]="selectedCategory === 'تقنيات'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          تقنيات
+        </button>
+
+        <button
+          (click)="selectCategory('معدات')"
+          [class.active-filter]="selectedCategory === 'معدات'"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-[#161616] text-neutral-400 border border-[#262626] hover:border-orange-500/30 cursor-pointer"
+        >
+          معدات
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--^ Toggle Show Section -->
+<div class="bg-[#060606]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-36.5">
+    <div class="mb-8 flex items-center justify-between">
+      <p class="text-neutral-400">
+        عرض <span class="font-bold text-white">{{ searchedBlogs.length }}</span> مقالات
+      </p>
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <select
+            (change)="changeItemsPerPage($any($event.target).value)"
+            class="bg-[#161616] border border-[#262626] text-white rounded-xl px-6 py-2 pr-10 appearance-none cursor-pointer outline-none hover:border-orange-500/30 transition-all duration-300 text-sm"
+          >
+            @for (option of itemsPerPageOptions; track option) {
+              <option [value]="option" [selected]="option === itemsPerPage">
+                {{ option }} مقالة
+              </option>
+            }
+          </select>
+          <i
+            class="fa-solid fa-chevron-down absolute left-2 top-1/2 -translate-y-1/2 text-neutral-500 text-xs pointer-events-none"
+          ></i>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center bg-[#161616] border border-[#262626] rounded-xl p-1">
+            <button
+              class="py-2 px-3 rounded-lg transition-all duration-300 text-neutral-400 hover:text-white cursor-pointer"
+              title="عرض شبكي"
+              (click)="setViewMode('grid')"
+              [class.active-toggle]="viewMode === 'grid'"
+            >
+              <i class="fa-solid fa-border-all text-md"></i></button
+            ><button
+              class="py-2 px-3 rounded-lg transition-all duration-300 text-neutral-400 hover:text-white cursor-pointer"
+              title="عرض قائمة"
+              (click)="setViewMode('list')"
+              [class.active-toggle]="viewMode === 'list'"
+            >
+              <i class="fa-solid fa-bars text-sm"></i>
+            </button>
+          </div>
+          @if (selectedCategory !== 'جميع المقالات') {
+            <button
+              (click)="resetFilters()"
+              class="text-sm text-neutral-500 hover:text-orange-500 flex items-center gap-1 transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark text-sm"></i>
+              مسح الفلاتر
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+    @if (viewMode === 'grid') {
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for (blog of paginatedBlogs; track blog.id) {
+          <article
+            class="group overflow-hidden bg-[#161616] border border-[#262626] duration-500 hover:-translate-y-1 rounded-3xl"
+          >
+            <a class="block" [routerLink]="['/blog', blog.slug]">
+              <div class="relative h-52 overflow-hidden">
+                <img
+                  [alt]="blog.title"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                  [src]="blog.image"
+                />
+                <div
+                  class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                ></div>
+
+                <div class="absolute top-4 right-4">
+                  <span
+                    class="px-3 py-1 bg-[#0a0a0a]/80 backdrop-blur-sm text-white text-xs font-semibold rounded-full border border-[#333333]"
+                  >
+                    {{ blog.category }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-center gap-3 text-sm text-neutral-500 mb-3">
+                  <span class="flex items-center gap-1">
+                    <i class="fa-regular fa-clock text-neutral-500 text-xs"></i>
+                    {{ blog.readTime }}
+                  </span>
+                  <span class="w-1 h-1 bg-neutral-600 rounded-full"></span>
+                  <span>{{ blog.date }}</span>
+                </div>
+
+                <h3
+                  class="text-xl font-bold text-white mb-3 group-hover:text-orange-500 transition-colors duration-300 line-clamp-2 leading-tight"
+                >
+                  {{ blog.title }}
+                </h3>
+
+                <p class="text-neutral-400 mb-5 line-clamp-2 text-sm leading-relaxed">
+                  {{ blog.excerpt }}
+                </p>
+
+                <div class="flex items-center justify-between pt-4 border-t border-[#262626]">
+                  <div class="flex items-center gap-3">
+                    <img
+                      [alt]="blog.author.name"
+                      class="w-9 h-9 rounded-full object-cover ring-2 ring-[#262626]"
+                      [src]="blog.author.avatar"
+                    />
+                    <div>
+                      <p class="text-sm font-medium text-white">{{ blog.author.name }}</p>
+                      <p class="text-xs text-neutral-500">{{ blog.author.role }}</p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center group-hover:bg-orange-500 transition-colors duration-300 border border-orange-500/20 group-hover:border-transparent"
+                  >
+                    <i
+                      class="fa-solid fa-chevron-left text-orange-500 text-xs group-hover:text-white transition-colors duration-300"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </article>
+        }
+      </div>
+    }
+    @if (viewMode === 'list') {
+      <div class="space-y-6">
+        @for (blog of paginatedBlogs; track blog.id) {
+          <article
+            class="group bg-[#161616] rounded-2xl border border-[#262626] hover:border-orange-500/30 transition-all duration-500 overflow-hidden"
+          >
+            <a class="flex flex-col md:flex-row" [routerLink]="['/blog', blog.slug]">
+              <div class="relative w-full md:w-72 lg:w-80 h-52 md:h-auto shrink-0 overflow-hidden">
+                <img
+                  [alt]="blog.title"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  [src]="blog.image"
+                />
+                <div
+                  class="absolute inset-0 bg-linear-to-l from-[#161616]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                ></div>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-center">
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                  <span
+                    class="px-3 py-1 bg-orange-500/10 text-orange-500 text-xs font-semibold rounded-full border border-orange-500/20"
+                  >
+                    {{ blog.category }}
+                  </span>
+                  <span class="flex items-center gap-1 text-sm text-neutral-500">
+                    <i class="fa-regular fa-clock"></i>
+                    {{ blog.readTime }}
+                  </span>
+                  <span class="flex items-center gap-1 text-sm text-neutral-500">
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ blog.date }}
+                  </span>
+                </div>
+                <h2
+                  class="text-xl lg:text-2xl font-bold text-white mb-3 group-hover:text-orange-500 transition-colors duration-300 line-clamp-2"
+                >
+                  {{ blog.title }}
+                </h2>
+                <p class="text-neutral-400 mb-4 line-clamp-2 leading-relaxed">
+                  {{ blog.excerpt }}
+                </p>
+                <div class="flex items-center justify-between mt-auto">
+                  <div class="flex items-center gap-3">
+                    <img
+                      [alt]="blog.author.name"
+                      class="w-10 h-10 rounded-full object-cover ring-2 ring-[#262626]"
+                      [src]="blog.author.avatar"
+                    />
+                    <div>
+                      <p class="text-sm font-semibold text-white">{{ blog.author.name }}</p>
+                      <p class="text-xs text-neutral-500">{{ blog.author.role }}</p>
+                    </div>
+                  </div>
+                  <span
+                    class="hidden sm:inline-flex items-center gap-2 text-orange-500 font-semibold text-sm group-hover:gap-3 transition-all duration-300"
+                  >
+                    اقرأ المقال
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
+        }
+      </div>
+    }
+    <div class="flex justify-center items-center gap-2 mt-12">
+      <button
+        (click)="changePage(currentPage - 1)"
+        [disabled]="currentPage === 1"
+        [class.opacity-50]="currentPage === 1"
+        [class.cursor-not-allowed]="currentPage === 1"
+        [class.bg-[#0a0a0a]]="currentPage === 1"
+        [class.border-[#262626]]="currentPage === 1"
+        [class.text-neutral-600]="currentPage === 1"
+        [class.bg-[#161616]]="currentPage !== 1"
+        [class.hover:border-orange-500/50]="currentPage !== 1"
+        [class.hover:bg-[#1a1a1a]]="currentPage !== 1"
+        class="p-3 rounded-xl border transition-all duration-300 border-[#262626] text-white"
+      >
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+
+      <div class="flex items-center gap-1">
+        @for (page of pageNumbers; track page) {
+          <button
+            (click)="changePage(page)"
+            [class.bg-linear-to-r]="currentPage === page"
+            [class.from-orange-500]="currentPage === page"
+            [class.to-orange-600]="currentPage === page"
+            [class.text-white]="currentPage === page"
+            [class.bg-[#161616]]="currentPage !== page"
+            [class.text-neutral-400]="currentPage !== page"
+            [class.hover:border-orange-500/50]="currentPage !== page"
+            [class.hover:text-white]="currentPage !== page"
+            class="min-w-11 h-11 rounded-xl text-sm font-medium transition-all duration-300 border border-[#262626]"
+          >
+            {{ page }}
+          </button>
+        }
+      </div>
+
+      <button
+        (click)="changePage(currentPage + 1)"
+        [disabled]="currentPage === totalPagesCount"
+        [class.opacity-50]="currentPage === totalPagesCount"
+        [class.cursor-not-allowed]="currentPage === totalPagesCount"
+        [class.bg-[#0a0a0a]]="currentPage === totalPagesCount"
+        [class.border-[#262626]]="currentPage === totalPagesCount"
+        [class.text-neutral-600]="currentPage === totalPagesCount"
+        [class.bg-[#161616]]="currentPage !== totalPagesCount"
+        [class.hover:border-orange-500/50]="currentPage !== totalPagesCount"
+        [class.hover:bg-[#1a1a1a]]="currentPage !== totalPagesCount"
+        class="p-3 rounded-xl transition-all duration-300 border border-[#262626] text-white"
+      >
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+    </div>
+
+    <p class="text-center text-neutral-500 mt-4 text-sm">
+      صفحة {{ currentPage }} من {{ totalPagesCount }}
+    </p>
+  </div>
+</div>
